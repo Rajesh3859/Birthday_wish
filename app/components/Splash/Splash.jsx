@@ -24,7 +24,7 @@ export default function Splash({ onEnter }) {
           SURPRISE, SUBASRI!
         </h1>
         <p className="mt-6 text-sm sm:text-base text-zinc-400 leading-relaxed font-light">
-          Rajesh unakaga oru sweet digital playground ready panniruken. Objects-ah drag pannu, scroll panni explore pannu, and full-ah enjoy pannu!
+          unakaga oru sweet digital playground ready panniruken. Objects-ah drag pannu, scroll panni explore pannu, and full-ah enjoy pannu!
         </p>
 
         <motion.button
