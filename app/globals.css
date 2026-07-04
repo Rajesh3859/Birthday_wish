@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
+/* Gulfs Display Custom Web Font Declarations */
+@font-face {
+  font-family: 'Gulfs Display Normal';
+  src: url('/fonts/GulfsDisplay-Normal.woff2') format('woff2'),
+       url('/fonts/GulfsDisplay-Normal.woff') format('woff'),
+       url('/fonts/GulfsDisplay-Normal.ttf') format('truetype'),
+       url('/fonts/GulfsDisplay.woff2') format('woff2'),
+       url('/fonts/GulfsDisplay.woff') format('woff'),
+       url('/fonts/GulfsDisplay.ttf') format('truetype'),
+       url('/fonts/gulfs-display.woff2') format('woff2'),
+       url('/fonts/gulfs-display.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gulfs Display';
+  src: url('/fonts/GulfsDisplay-Normal.woff2') format('woff2'),
+       url('/fonts/GulfsDisplay-Normal.woff') format('woff'),
+       url('/fonts/GulfsDisplay-Normal.ttf') format('truetype'),
+       url('/fonts/GulfsDisplay.woff2') format('woff2'),
+       url('/fonts/GulfsDisplay.woff') format('woff'),
+       url('/fonts/GulfsDisplay.ttf') format('truetype'),
+       url('/fonts/gulfs-display.woff2') format('woff2'),
+       url('/fonts/gulfs-display.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Force whole website to use Gulfs Display Normal */
+*, *::before, *::after {
+  font-family: 'Gulfs Display Normal', 'Gulfs Display', Arial, Helvetica, sans-serif !important;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Selection Highlight */
+::selection {
+  background: #ff6541;
+  color: #ffffff;
+}
+
+/* Smooth Background Transitions */
+.transition-bg-color {
+  transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Marquee Keyframes & Utilities */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 80s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 80s linear infinite;
+}
+
+/* Slow Spin Logo Keyframes & Utility */
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
